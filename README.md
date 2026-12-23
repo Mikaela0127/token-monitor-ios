@@ -1,5 +1,7 @@
 # Token Monitor Viewer for iOS (unofficial)
 
+[![CI](https://github.com/Mikaela0127/token-monitor-ios/actions/workflows/ci.yml/badge.svg)](https://github.com/Mikaela0127/token-monitor-ios/actions/workflows/ci.yml)
+
 An iPhone app that shows what a [Token Monitor](https://github.com/Javis603/token-monitor)
 hub has collected: token usage and cost for today, this month and in total, broken down
 by tool and model, plus your plan limits, in the app and in home-screen and lock-screen
@@ -13,6 +15,12 @@ hub.
 > from the community pull request
 > [Javis603/token-monitor#1241](https://github.com/Javis603/token-monitor/pull/1241)
 > by [@1010628593](https://github.com/1010628593).
+
+| Home | Analysis | Widgets |
+|---|---|---|
+| <img src="docs/screenshots/01-home.jpg" width="220" alt="Home: today's usage and plan limits"> | <img src="docs/screenshots/02-analysis.jpg" width="220" alt="Analysis: totals, streak and daily trend"> | <img src="docs/screenshots/03-widgets.jpg" width="220" alt="Home-screen widgets"> |
+
+Screenshots use the app's built-in sample data, not real usage.
 
 ## Status
 
@@ -91,7 +99,8 @@ writes and deletes. The app itself only reads, and limits where the secret goes:
 ## Build and install
 
 `scripts/build.sh` runs the core package's tests and builds the app for the Simulator,
-with build output under `~/Library/Caches/token-monitor-ios`:
+with build output in the git-ignored `.build/` folder. CI runs the same script on every
+push and pull request:
 
 ```sh
 scripts/build.sh test   # swift test for Core/
@@ -108,6 +117,9 @@ To install on your iPhone:
    `group.io.github.mikaela0127.tokenmonitor` in both `.entitlements` files and in
    `Core/Sources/TokenMonitorCore/Store/AppGroup.swift`.
 3. Turn on Developer Mode on the iPhone, select it as the run destination and run.
+
+Debug builds launched with the argument `-TMScreenshotDemo` show the sample data instead
+of connecting to a hub; that is how the screenshots above were taken.
 
 ## Layout
 

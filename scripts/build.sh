@@ -1,18 +1,16 @@
 #!/usr/bin/env bash
 # Test the core package and build the app for the iOS Simulator (nothing is uploaded).
 #
-# ~/Documents is synced by iCloud, so all build output goes under ~/Library/Caches
-# instead: SwiftPM's scratch path and Xcode's derived data. Each checkout (the main one
-# or a worktree) gets its own cache folder, keyed by its path, so parallel builds do not
-# share state.
+# All build output (SwiftPM's scratch path and Xcode's derived data) goes to .build/ in
+# this folder, which git ignores, so each checkout or worktree has its own. Set
+# TM_IOS_CACHE to build somewhere else.
 #
 # Usage: ios/scripts/build.sh [test|app|all]   (default: all)
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
-KEY="$(printf '%s' "$ROOT" | shasum | cut -c1-12)"
-CACHE="${TM_IOS_CACHE:-$HOME/Library/Caches/token-monitor-ios}/$KEY"
+CACHE="${TM_IOS_CACHE:-$ROOT/.build}"
 mkdir -p "$CACHE"
 
 what="${1:-all}"
