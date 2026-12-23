@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/Mikaela0127/token-monitor-ios/actions/workflows/ci.yml/badge.svg)](https://github.com/Mikaela0127/token-monitor-ios/actions/workflows/ci.yml)
 
+> ⭐ If this app is useful to you, please star the repository. It helps others find it.
+
 An iPhone app that shows what a [Token Monitor](https://github.com/Javis603/token-monitor)
 hub has collected: token usage and cost for today, this month and in total, broken down
 by tool and model, plus your plan limits, in the app and in home-screen and lock-screen
