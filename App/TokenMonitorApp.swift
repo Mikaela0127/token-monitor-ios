@@ -5,9 +5,14 @@ import WidgetKit
 
 @main
 struct TokenMonitorApp: App {
-    @State private var model: HubRepository
+    /// nil only in the Debug screenshot demo, which never builds the real repository, so
+    /// it reads no Keychain item and starts no discovery.
+    @State private var model: HubRepository?
 
     init() {
+        #if DEBUG
+        if ScreenshotDemo.isOn { return }
+        #endif
         let secrets = KeychainSecureStore()
         StoredPersistence.clearSecretsOnFreshInstall(secrets)
         _model = State(initialValue: HubRepository(
@@ -23,15 +28,13 @@ struct TokenMonitorApp: App {
 
     var body: some Scene {
         WindowGroup {
-            #if DEBUG
-            if ScreenshotDemo.isOn {
-                RootView(model: ScreenshotDemo.model)
-            } else {
+            if let model {
                 RootView(model: model)
+            } else {
+                #if DEBUG
+                RootView(model: ScreenshotDemo.model)
+                #endif
             }
-            #else
-            RootView(model: model)
-            #endif
         }
     }
 }
