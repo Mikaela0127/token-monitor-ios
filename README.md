@@ -1,8 +1,8 @@
 # Token Monitor Viewer for iOS (unofficial)
 
-[![CI](https://github.com/Mikaela0127/token-monitor-ios/actions/workflows/ci.yml/badge.svg)](https://github.com/Mikaela0127/token-monitor-ios/actions/workflows/ci.yml)
+[![Star this project](https://img.shields.io/badge/Star_this_project-f0b429?style=for-the-badge&logo=github&logoColor=1f2328)](https://github.com/Mikaela0127/token-monitor-ios)
 
-> ⭐ If this app is useful to you, please star the repository. It helps others find it.
+[![CI](https://github.com/Mikaela0127/token-monitor-ios/actions/workflows/ci.yml/badge.svg)](https://github.com/Mikaela0127/token-monitor-ios/actions/workflows/ci.yml)
 
 An iPhone app that shows what a [Token Monitor](https://github.com/Javis603/token-monitor)
 hub has collected: token usage and cost for today, this month and in total, broken down
